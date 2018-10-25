@@ -1,10 +1,16 @@
 ## Paging
 
-### 刷新数据
+### 刷新数据以及解析
+
+从刷新讲起
 
 #### 流程
 
-比较难琢磨的就是如何刷新列表数据了。这跟以往不同的是，以前清除列表，再notify就可以。那么Paging如何刷新呢？submitList()通过传入null值，如下源码：
+Paging的确很好用，省了很多步骤，但跟以往简单的刷新不同的是，Paging比较麻烦，不能直接清空Adapter里面的数据了和直接请求第一页的数据。以前清除列表，再重新请求第一页数据就可以了。那么Paging如何刷新呢？大致上也和以前用法一样，无外乎就是清除数据并加载新数据
+
+##### 清除Adapter里面的数据
+
+submitList()通过传入null值，如下源码：
 
 ```java
 public void submitList(final PagedList<T> pagedList) {
@@ -87,6 +93,8 @@ public final class AdapterListUpdateCallback implements ListUpdateCallback {
 ```
 
 也就是`onRemoved(0, removedCount)`还是调用了`RecyclerView.Adapter`的`notifyItemRangeRemoved()`，因此，如果在`submitList()`传入`null`值，最终会让Adapter移除从位置0开始的`getItemCount()`个数据，即删除全部数据
+
+##### 请求第一页的数据
 
 那么还有一个问题，就是加载第一页数据。Paging并没有根据页数请求数据的方法。即使接口是有提供这个方法，那么只能看`DataSource`的`loadInitial()`是在什么情况下被调用的了
 
