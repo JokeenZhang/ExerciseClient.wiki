@@ -6,11 +6,11 @@
 
 #### 流程
 
-Paging的确很好用，省了很多步骤，但跟以往简单的刷新不同的是，Paging比较麻烦，不能直接清空Adapter里面的数据了和直接请求第一页的数据。以前清除列表，再重新请求第一页数据就可以了。那么Paging如何刷新呢？大致上也和以前用法一样，无外乎就是清除数据并加载新数据
+`Paging`的确很好用，省了很多步骤，但跟以往简单的刷新不同的是，`Paging`比较麻烦，不能直接清空`Adapter`里面的数据了和直接请求第一页的数据。以前清除列表，再重新请求第一页数据就可以了。那么`Paging`如何刷新呢？大致上也和以前用法一样，无外乎就是清除数据并加载新数据
 
-##### 清除Adapter里面的数据
+##### 清除`Adapter`里面的数据
 
-submitList()通过传入null值，如下源码：
+`submitList()`通过传入`null`值，如下源码：
 
 ```java
 public void submitList(final PagedList<T> pagedList) {
